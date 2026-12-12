@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des étudiants</title>
+</head>
+<body>
+    <h1>Gestion des étudiants</h1>
+    <form id="formulaire">
+        <input id="nom" placeholder="Nom">
+        <input id="email" placeholder="Email">
+        <button type="submit" id="ajouter">Ajouter</button>
+    </form>
+    <p id="message"></p>
+    <ul id="liste"></ul>
+
+    <script>
+        async function charger() {
+            const reponse = await fetch("/api/etudiants");
+            const etudiants = await reponse.json();
+            const liste = document.getElementById("liste");
+            liste.innerHTML = "";
+            for (const e of etudiants) {
+                const li = document.createElement("li");
+                li.className = "etudiant";
+                li.textContent = e.nom + " (" + e.email + ")";
+                liste.appendChild(li);
+            }
+        }
+
+        document.getElementById("formulaire").addEventListener("submit", async (evenement) => {
+            evenement.preventDefault();
+            const message = document.getElementById("message");
+            message.textContent = "";
+            const reponse = await fetch("/api/etudiants", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    nom: document.getElementById("nom").value,
+                    email: document.getElementById("email").value
+                })
+            });
+            if (reponse.ok) {
+                document.getElementById("formulaire").reset();
+                await charger();
+            } else {
+                const erreur = await reponse.json();
+                message.textContent = erreur.message;
+            }
+        });
+
+        charger();
+    </script>
+</body>
+</html>
