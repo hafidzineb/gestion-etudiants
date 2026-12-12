@@ -1,6 +1,8 @@
 package com.universite.gestion.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "etudiants")
@@ -10,9 +12,12 @@ public class Etudiant {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Le nom est obligatoire")
     @Column(nullable = false, length = 100)
     private String nom;
 
+    @NotBlank(message = "L'email est obligatoire")
+    @Email(message = "L'email n'est pas valide")
     @Column(nullable = false, unique = true, length = 150)
     private String email;
 
