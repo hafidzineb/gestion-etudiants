@@ -25,6 +25,7 @@ public class UiSteps {
 
     private WebDriver driver;
     private HomePage page;
+    private String nomAjoute;
 
     @Before("@ui or @smoke")
     public void ouvrirLeNavigateur() throws Exception {
@@ -69,6 +70,19 @@ public class UiSteps {
     @Quand("je recharge la page")
     public void jeRechargeLaPage() {
         page.recharger();
+    }
+
+    // Atelier 7 : étapes du smoke test (indépendantes de l'état de la base)
+    @Quand("j'ajoute depuis l'interface un étudiant avec un email unique")
+    public void jAjouteUnEtudiantUnique() {
+        String suffixe = String.valueOf(System.currentTimeMillis());
+        nomAjoute = "Smoke " + suffixe;
+        page.ajouter(nomAjoute, "smoke" + suffixe + "@univ.ma");
+    }
+
+    @Alors("l'étudiant ajouté apparaît dans la liste affichée")
+    public void lEtudiantAjouteApparait() {
+        lEtudiantApparait(nomAjoute);
     }
 
     @Alors("l'étudiant {string} apparaît dans la liste affichée")
